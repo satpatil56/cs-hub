@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true">
+  <ion-alert [isOpen]="isAlertOpen" header="Authentication Failed" [message]="errorMessage" [buttons]="alertButtons"
+    backdropDismiss="false" (didDismiss)="setOpen(false)"></ion-alert>
+  <div class="item-center mt-50">
+    <ion-img src="\assets\image\Website_CS-HUB-09.png"></ion-img>
+  </div>
+
+  <ion-card>
+    <Form [formGroup]="loginForm">
+      <ion-item lines="none" class="ion-margin-horizontal ion-margin-top">
+        <ion-icon slot="start" name="mail-outline"></ion-icon>
+        <ion-input labelPlacement="floating" type="email" formControlName="email" placeholder="Enter email address"
+          errorText="Please provide Username">
+          <div slot="label" class="color-brown">Email</div>
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="ion-margin" lines="none">
+        <ion-icon slot="start" name="key-outline"></ion-icon>
+        <ion-input labelPlacement="floating" [type]="isPwd ? 'text' : 'password'" placeholder="Enter password"
+          formControlName="password"
+          errorText='Please provide a password.'>
+          <div slot="label" class="color-brown">Password</div>
+        </ion-input>
+        <ion-button slot="end" fill="clear" color="danger" (click)="togglePwd()">
+          <ion-icon slot="icon-only" [name]="isPwd ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <div class="ion-text-right ion-margin-horizontal">
+        <ion-text class="fwd" color="light" routerLink="/forgot-password">Forgot Password</ion-text>
+      </div>
+
+      <div class="ion-margin submit" (click)="login()">
+        <ion-button expand="block" size="large">
+          <ion-icon slot="start" name="enter-outline"></ion-icon>
+          <ion-text><strong>Sign In</strong></ion-text>
+        </ion-button>
+      </div>
+    </Form>
+  </ion-card>
+</ion-content>

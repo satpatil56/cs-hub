@@ -1,0 +1,7 @@
+{
+  "name": "cs-hub",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
